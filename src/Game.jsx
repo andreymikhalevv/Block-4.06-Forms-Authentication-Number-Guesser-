@@ -4,7 +4,7 @@ import { useGame } from "./GameContext";
 export default function Game() {
   const { guess } = useGame();
 
-  // TODO: process user response to make a new guess
+  // TODO: update guess based on the user's response
 
   return (
     <>

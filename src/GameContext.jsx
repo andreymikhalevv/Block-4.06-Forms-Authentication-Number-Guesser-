@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useState } from "react";
 
 const GameContext = createContext();
 
@@ -7,20 +7,15 @@ export function GameProvider({ children }) {
   const [min, setMin] = useState(0);
   const [max, setMax] = useState();
   const [guess, setGuess] = useState();
-  const [tries, setTries] = useState(0);
+  const [tries, setTries] = useState(1);
   const [phase, setPhase] = useState("START");
-
-  // Guesses the number in the middle of the current range whenever min or max changes.
-  useEffect(() => {
-    setGuess(Math.floor((max + min) / 2));
-    setTries(tries + 1);
-  }, [min, max]);
 
   // Starts a new game with the provided max number
   const start = (max) => {
     setMin(0);
     setMax(max);
-    setTries(0);
+    setGuess(Math.floor(max / 2));
+    setTries(1);
     setPhase("PLAY");
   };
 
@@ -28,13 +23,17 @@ export function GameProvider({ children }) {
   const restart = () => setPhase("START");
 
   // Handles the user's response to the current guess
-  const process = (response) => {
+  const updateGuess = (response) => {
     if (response === "correct") {
       setPhase("END");
     } else if (response === "lower") {
       setMax(guess);
+      setGuess(Math.floor((min + guess) / 2));
+      setTries(tries + 1);
     } else {
       setMin(guess);
+      setGuess(Math.floor((guess + max) / 2));
+      setTries(tries + 1);
     }
   };
 
