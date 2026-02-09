@@ -13,12 +13,17 @@ already written for you.
 
 1. `phase` represents which phase of the game the user is currently in. What are its three
    possible values?
+   //START
+   //PLAY
+   //END
 2. What value is currently being provided through this context? You will come back to
    change this later!
+   //********\_********const value = { phase };
+   `PHASE`
 3. Explain the strategy that the computer will use to guess the player's number
    in `updateGuess`.
-
-Move on when you have a solid idea of what is being managed in `GameContext`.
+   //**\_\_\_**Binary search — always guess the midpoint and shrink the range
+   Move on when you have a solid idea of what is being managed in `GameContext`.
 
 ## Start the game
 
@@ -28,10 +33,16 @@ by the form. An example of this code is in `GameStart.jsx`, which is already wri
 you.
 
 4. What does `startGame` take as a parameter?
+   //**\_\_\_**✅ `startGame` takes formData as its parameter.
 5. What is being assigned to the newly created `max` variable?
+   //**\_\_**✅ `max` becomes the number the user typed into the form.
+
 6. Where is the `start` function coming from?
+   //**\_\_**✅ `start` comes from the GameContext, via the `useGame()` hook.
+
 7. In your own words, what happens when the user types a number and clicks the "Start"
    button?
+   //**\_\_\_**✅ The game begins using the number the user entered.
 8. Fix `<GameProvider>` so that it correctly provides the context that `<GameStart>`
    needs.
 

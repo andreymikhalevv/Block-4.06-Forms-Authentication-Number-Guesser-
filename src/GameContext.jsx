@@ -1,5 +1,4 @@
 import { createContext, useContext, useState } from "react";
-
 const GameContext = createContext();
 
 /** Manages state for a number guessing game. */
@@ -28,17 +27,26 @@ export function GameProvider({ children }) {
       setPhase("END");
     } else if (response === "lower") {
       setMax(guess);
-      setGuess(Math.floor((min + guess) / 2));
+      setGuess(Math.floor((min + (guess - 1)) / 2));
       setTries(tries + 1);
     } else {
       setMin(guess);
-      setGuess(Math.floor((guess + max) / 2));
+      setGuess(Math.floor((guess + 1 + max) / 2));
       setTries(tries + 1);
     }
   };
 
   // TODO: provide the correct context!
-  const value = { phase };
+  const value = {
+    phase,
+    min,
+    max,
+    guess,
+    tries,
+    start,
+    restart,
+    updateGuess,
+  };
   return <GameContext.Provider value={value}>{children}</GameContext.Provider>;
 }
 

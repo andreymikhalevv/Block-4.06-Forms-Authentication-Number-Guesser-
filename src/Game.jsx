@@ -2,14 +2,17 @@ import { useGame } from "./GameContext";
 
 /** The computer guesses a number, then asks the user for feedback. */
 export default function Game() {
-  const { guess } = useGame();
+  const { guess, updateGuess } = useGame();
 
-  // TODO: update guess based on the user's response
+  const handleResponse = (formData) => {
+    const response = formData.get("response");
+    updateGuess(response);
+  };
 
   return (
     <>
       <h1>Guessing!</h1>
-      <form>
+      <form action={handleResponse}>
         <label>
           Is your number {guess}?
           <select name="response">
